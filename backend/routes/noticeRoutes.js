@@ -1,5 +1,6 @@
 const express = require('express')
-const fs = require('fs')
+const fs = require('fs');
+const { title } = require('process');
 const FILE_PATH = "./backend/models/notices.json"
 
 const noticesRoutes = express.Router();
@@ -35,8 +36,23 @@ noticesRoutes.get("/:id", async (request, response) => {
 noticesRoutes.post("/", async (request, response) => {
     try {
         const notices = await JSON.parse(fs.readFileSync(FILE_PATH));
+        const title = request.body.title || "";
+        const targetClass = request.body.class || "";
         const sender = request.body.sender || "";
+        const course = request.body.course || "";
         const content = request.body.content || "";
+        if (targetClass == "") {
+            response.json({ success: false, error: "Class is required" })
+            return
+        }
+        if (course == "") {
+            response.json({ success: false, error: "Course is required" })
+            return
+        }
+        if (title == "") {
+            response.json({ success: false, error: "Title is required" })
+            return
+        }
         if (sender == "") {
             response.json({ success: false, error: "Sender is required" })
             return
@@ -80,11 +96,20 @@ noticesRoutes.patch("/:id", async (request, response) => {
         const notices = await JSON.parse(fs.readFileSync(FILE_PATH));
         var found;
         // console.log(notices);
+        if (request.body.title && request.body.title == "") {
+            response.json({ success: false, error: "Title is required" })
+            return
+        }
+        if (request.body.content && request.body.content == "") {
+            response.json({ success: false, error: "Content is required" })
+            return
+        }
         const updatedNotices = notices.map((note)=>{
             if(note.id == request.params.id){
                 note = {
                     ...note,
-                    content: request.body.content || note.content
+                    content: request.body.content || note.content,
+                    title: request.body.title || note.title,
                 }
                 found = note;
             }
