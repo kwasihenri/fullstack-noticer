@@ -2,7 +2,8 @@ const express = require('express')
 const cors = require('cors')
 const path = require('path')
 require('dotenv').config({ path: './config.env' })
-const noticesRoute = require("./routes/noticeRoutes")
+const noticesRouter = require("./routes/noticeRoutes")
+const usersRouter = require('./routes/userRoutes')
 const app = express();
 const PORT = process.env.PORT;
 
@@ -10,7 +11,8 @@ app.use(cors());
 app.use(express.json());
 // const __dirname = path.resolve();
 
-app.use("/api/notices", noticesRoute);
+app.use("/api/notices", noticesRouter);
+app.use("/api/users", usersRouter);
 const FRONTEND_PATH = path.join(__dirname, "../frontend/dist")
 app.use(express.static(FRONTEND_PATH));
 

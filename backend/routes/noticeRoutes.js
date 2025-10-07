@@ -3,9 +3,9 @@ const fs = require('fs');
 const { title } = require('process');
 const FILE_PATH = "./backend/models/notices.json"
 
-const noticesRoutes = express.Router();
+const noticesRouter = express.Router();
 
-noticesRoutes.get("/", async (request, response) => {
+noticesRouter.get("/", async (request, response) => {
     try {
         const fileContent = await JSON.parse(fs.readFileSync(FILE_PATH));
         response.status(200).json({ success: true, data: fileContent });
@@ -14,7 +14,26 @@ noticesRoutes.get("/", async (request, response) => {
     }
 });
 
-noticesRoutes.get("/:id", async (request, response) => {
+noticesRouter.get("/forclass/:class", async (request, response) => {
+    try {
+        const fileContent = await JSON.parse(fs.readFileSync(FILE_PATH));
+        if (fileContent.length == 0) {
+            response.json({ success: false, error: "no notices found" });
+        } else {
+            const notices = fileContent.filter((notice) => notice.class == request.params.class) || [];
+            if (notices) {
+                // console.log(request.params.class);
+                setTimeout(()=>response.status(200).json({ success: true, data: notices }), 2000);
+            } else {
+                response.status(404).json({ success: false, error: "could not get any notices" });
+            }
+        }
+
+    } catch (error) {
+        response.status(404).json({ success: false, error: "error reading notices" });
+    }
+})
+noticesRouter.get("/:id", async (request, response) => {
     try {
         const fileContent = await JSON.parse(fs.readFileSync(FILE_PATH));
         if (fileContent.length == 0) {
@@ -33,7 +52,7 @@ noticesRoutes.get("/:id", async (request, response) => {
     }
 })
 
-noticesRoutes.post("/", async (request, response) => {
+noticesRouter.post("/", async (request, response) => {
     try {
         const notices = await JSON.parse(fs.readFileSync(FILE_PATH));
         const title = request.body.title || "";
@@ -70,7 +89,7 @@ noticesRoutes.post("/", async (request, response) => {
         response.json({ error: "an error occured while trying to save notice" })
     }
 });
-noticesRoutes.delete("/:id", async (request, response) => {
+noticesRouter.delete("/:id", async (request, response) => {
     try {
         const notices = await JSON.parse(fs.readFileSync(FILE_PATH));
 
@@ -91,7 +110,7 @@ noticesRoutes.delete("/:id", async (request, response) => {
 
     }
 })
-noticesRoutes.patch("/:id", async (request, response) => {
+noticesRouter.patch("/:id", async (request, response) => {
     try {
         const notices = await JSON.parse(fs.readFileSync(FILE_PATH));
         var found;
@@ -133,4 +152,4 @@ noticesRoutes.patch("/:id", async (request, response) => {
 })
 
 
-module.exports = noticesRoutes;
+module.exports = noticesRouter;

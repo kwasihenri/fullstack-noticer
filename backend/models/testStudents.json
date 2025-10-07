@@ -1,0 +1,172 @@
+[
+  {
+    "studentId": "BC/ITS/24/201",
+    "name": "Rebecca Arhinful",
+    "class": "Btech L100 A",
+    "course": "Btech ITS",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITS/24/202",
+    "name": "Kwame Mensah",
+    "class": "Btech L100 A",
+    "course": "Btech ITS",
+    "role": "rep",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITS/24/212",
+    "name": "Kwesi Henri",
+    "class": "Btech L100 B",
+    "course": "Btech ITS",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITN/24/203",
+    "name": "Ama Boateng",
+    "class": "Btech L100 A",
+    "course": "Btech ITN",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITS/24/204",
+    "name": "Daniel Owusu",
+    "class": "Btech L100 A",
+    "course": "Btech ITS",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITN/24/205",
+    "name": "Priscilla Addo",
+    "class": "Btech L100 A",
+    "course": "Btech ITN",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITS/24/206",
+    "name": "Michael Asare",
+    "class": "Btech L100 A",
+    "course": "Btech ITS",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITN/24/207",
+    "name": "Selina Agyeman",
+    "class": "Btech L100 A",
+    "course": "Btech ITN",
+    "role": "member",
+    "password": "123"
+  },
+
+  {
+    "studentId": "BC/ITN/24/208",
+    "name": "Robert Bruce",
+    "class": "Btech L100 B",
+    "course": "Btech ITN",
+    "role": "rep",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITS/24/209",
+    "name": "Sarah Konadu",
+    "class": "Btech L100 B",
+    "course": "Btech ITS",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITN/24/210",
+    "name": "George Tetteh",
+    "class": "Btech L100 B",
+    "course": "Btech ITN",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITS/24/211",
+    "name": "Abena Serwaa",
+    "class": "Btech L100 B",
+    "course": "Btech ITS",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITN/24/212",
+    "name": "Felix Nketiah",
+    "class": "Btech L100 B",
+    "course": "Btech ITN",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITS/24/213",
+    "name": "Mavis Adjei",
+    "class": "Btech L100 B",
+    "course": "Btech ITS",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITN/24/214",
+    "name": "Yaw Kusi",
+    "class": "Btech L100 B",
+    "course": "Btech ITN",
+    "role": "member",
+    "password": "123"
+  },
+
+  {
+    "studentId": "BC/ITS/24/215",
+    "name": "Linda Opoku",
+    "class": "Btech L100 C",
+    "course": "Btech ITS",
+    "role": "rep",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITN/24/216",
+    "name": "Emmanuel Darko",
+    "class": "Btech L100 C",
+    "course": "Btech ITN",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITS/24/217",
+    "name": "Gloria Sarpong",
+    "class": "Btech L100 C",
+    "course": "Btech ITS",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITN/24/218",
+    "name": "Nana Kwadwo",
+    "class": "Btech L100 C",
+    "course": "Btech ITN",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITS/24/219",
+    "name": "Irene Appiah",
+    "class": "Btech L100 C",
+    "course": "Btech ITS",
+    "role": "member",
+    "password": "123"
+  },
+  {
+    "studentId": "BC/ITN/24/220",
+    "name": "Kofi Agyapong",
+    "class": "Btech L100 C",
+    "course": "Btech ITN",
+    "role": "member",
+    "password": "123"
+  }
+]

@@ -3,7 +3,7 @@
     "id": 1759753669350,
     "sender": "Member344",
     "content": "The system needs to be renovated again",
-    "class": "Btech L200 B",
+    "class": "Btech L100 B",
     "course": "BTECH IT",
     "title": "Complaint"
   },
@@ -14,5 +14,13 @@
     "content": "We have class at 10am in Lab 3.",
     "course": "HND Computer Science",
     "class": "BTECH L100 A"
+  },
+  {
+    "id": 1759746060723,
+    "sender": "Rep",
+    "title": "Class Update for Comm skills",
+    "content": "We have class at 1pm at OBFF4.",
+    "course": "BTECH IT",
+    "class": "Btech L100 B"
   }
 ]
