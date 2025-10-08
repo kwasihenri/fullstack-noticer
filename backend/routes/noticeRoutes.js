@@ -1,11 +1,10 @@
 const express = require('express')
 const fs = require('fs');
-const { title } = require('process');
 const FILE_PATH = "./backend/models/notices.json"
 
-const noticesRoutes = express.Router();
+const noticesRouter = express.Router();
 
-noticesRoutes.get("/", async (request, response) => {
+noticesRouter.get("/", async (request, response) => {
     try {
         const fileContent = await JSON.parse(fs.readFileSync(FILE_PATH));
         response.status(200).json({ success: true, data: fileContent });
@@ -13,8 +12,29 @@ noticesRoutes.get("/", async (request, response) => {
         response.status(404).json({ success: false, error: error });
     }
 });
+noticesRouter.get("/forclass/:class", async (request, response) => {
+    const [program, targetClass] = request.params.class.split("|");
+    // console.log(program+"|"+targetClass);
+    console.log(request.params.class);
+    try {
+        const fileContent = await JSON.parse(fs.readFileSync(FILE_PATH));
+        if (fileContent.length == 0) {
+            response.json({ success: false, error: "no notices found" });
+        } else {
+            const notices = fileContent.filter((notice) => notice.class == targetClass && notice.program == program) || [];
+            if (notices) {
+                setTimeout(()=>response.status(200).json({ success: true, data: notices }), 4000);
+            } else {
+                response.status(404).json({ success: false, error: "could not get any notices" });
+            }
+        }
 
-noticesRoutes.get("/:id", async (request, response) => {
+    } catch (error) {
+        response.status(404).json({ success: false, error: "error reading notices" });
+    }
+})
+
+noticesRouter.get("/:id", async (request, response) => {
     try {
         const fileContent = await JSON.parse(fs.readFileSync(FILE_PATH));
         if (fileContent.length == 0) {
@@ -32,28 +52,31 @@ noticesRoutes.get("/:id", async (request, response) => {
         response.status(404).json({ success: false, error: "error reading notices" });
     }
 })
-
-noticesRoutes.post("/", async (request, response) => {
+noticesRouter.post("/", async (request, response) => {
     try {
         const notices = await JSON.parse(fs.readFileSync(FILE_PATH));
         const title = request.body.title || "";
         const targetClass = request.body.class || "";
-        const sender = request.body.sender || "";
-        const course = request.body.course || "";
+        const senderRole = request.body.senderRole.toLowerCase() || "";
+        const program = request.body.program || "";
         const content = request.body.content || "";
+        if (!(senderRole === "rep" || senderRole === "lecturer")) {
+            response.status(403).json({ success: false, error: "Only class reps or lecturers can post notices" });
+            return;
+        }
         if (targetClass == "") {
             response.json({ success: false, error: "Class is required" })
             return
         }
-        if (course == "") {
-            response.json({ success: false, error: "Course is required" })
+        if (program == "") {
+            response.json({ success: false, error: "Program is required" })
             return
         }
         if (title == "") {
             response.json({ success: false, error: "Title is required" })
             return
         }
-        if (sender == "") {
+        if (senderRole == "") {
             response.json({ success: false, error: "Sender is required" })
             return
         }
@@ -61,8 +84,12 @@ noticesRoutes.post("/", async (request, response) => {
             response.json({ success: false, error: "Content is required" })
             return
         }
-        const newNotice = { id: Date.now(), ...request.body };
-        // console.log(typeof(notices));
+
+        const newNotice = {
+            id: Date.now(),
+            ...request.body
+        };
+
         notices.unshift(newNotice);
         fs.writeFileSync(FILE_PATH, JSON.stringify(notices, null, 2));
         response.json({ success: true, data: newNotice });
@@ -70,7 +97,7 @@ noticesRoutes.post("/", async (request, response) => {
         response.json({ error: "an error occured while trying to save notice" })
     }
 });
-noticesRoutes.delete("/:id", async (request, response) => {
+noticesRouter.delete("/:id", async (request, response) => {
     try {
         const notices = await JSON.parse(fs.readFileSync(FILE_PATH));
 
@@ -88,14 +115,13 @@ noticesRoutes.delete("/:id", async (request, response) => {
             response.status(404).json({ success: false, error: "notice doesn't exist" });
         }
     } catch (error) {
-
+        response.status(500).json({ success: false, error: "server error deleting notice" });
     }
 })
-noticesRoutes.patch("/:id", async (request, response) => {
+noticesRouter.patch("/:id", async (request, response) => {
     try {
         const notices = await JSON.parse(fs.readFileSync(FILE_PATH));
-        var found;
-        // console.log(notices);
+        let found;
         if (request.body.title && request.body.title == "") {
             response.json({ success: false, error: "Title is required" })
             return
@@ -126,11 +152,9 @@ noticesRoutes.patch("/:id", async (request, response) => {
         } else {
             response.status(404).json({ success: false, error: "notice doesn't exist" });
         }
-        response.json({success: true});
     } catch (error) {
-
+        response.status(500).json({ success: false, error: "server error updating notice" });
     }
 })
 
-
-module.exports = noticesRoutes;
+module.exports = noticesRouter;

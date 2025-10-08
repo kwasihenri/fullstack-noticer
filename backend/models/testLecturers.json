@@ -1,0 +1,82 @@
+[
+  {
+    "lecturerId": "LEC/ITS/24/001",
+    "name": "Mr. Anthony",
+    "course": "Database Concepts",
+    "department": "Information Technology",
+    "role": "lecturer",
+    "password": "123"
+  },
+  {
+    "lecturerId": "LEC/ITN/24/002",
+    "name": "Prof. Owusu",
+    "course": "Network Security",
+    "department": "Information Technology",
+    "role": "lecturer",
+    "password": "123"
+  },
+  {
+    "lecturerId": "LEC/ITS/24/003",
+    "name": "Dr. Mensah",
+    "course": "Data Communication",
+    "department": "Information Technology",
+    "role": "lecturer",
+    "password": "123"
+  },
+  {
+    "lecturerId": "LEC/ITS/24/004",
+    "name": "Mrs. Adjei",
+    "course": "Data Structures",
+    "department": "Information Technology",
+    "role": "lecturer",
+    "password": "123"
+  },
+  {
+    "lecturerId": "LEC/ITN/24/005",
+    "name": "Mr. Kwame Boateng",
+    "course": "Computer Networks",
+    "department": "Information Technology",
+    "role": "lecturer",
+    "password": "123"
+  },
+  {
+    "lecturerId": "LEC/ITS/24/006",
+    "name": "Ms. Akosua Nyarko",
+    "course": "Computer Architecture",
+    "department": "Information Technology",
+    "role": "lecturer",
+    "password": "123"
+  },
+  {
+    "lecturerId": "LEC/ITN/24/007",
+    "name": "Mrs. Efua Armah",
+    "course": "Cpp Programming",
+    "department": "Information Technology",
+    "role": "lecturer",
+    "password": "123"
+  },
+  {
+    "lecturerId": "LEC/ITS/24/008",
+    "name": "Dr. Kojo Asare",
+    "course": "VB.Net",
+    "department": "Information Technology",
+    "role": "lecturer",
+    "password": "123"
+  },
+  {
+    "lecturerId": "LEC/ITN/24/009",
+    "name": "Mr. Yaw Amponsah",
+    "course": "Software Architecture",
+    "department": "Information Technology",
+    "role": "lecturer",
+    "password": "123"
+  },
+  {
+    "lecturerId": "LEC/ITS/24/010",
+    "name": "Mrs. Grace Owusu-Ansah",
+    "course": "Digital Electonics",
+    "department": "Information Technology",
+    "role": "lecturer",
+    "password": "123"
+  }
+]
