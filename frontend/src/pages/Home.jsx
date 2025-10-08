@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate,Link } from 'react-router-dom'
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 
 const Home = () => {
     const navigate = useNavigate();
     const [user, setUser] = useState({});
     const [notices, setNotices] = useState([]);
     const [loadingNotices, setLoadingNotices] = useState(true);
-    const [noticeInView, setNoticeInView]=useState(null);
+    const [fetchError, setFetchError] = useState("");
+    const [noticeInView, setNoticeInView] = useState(null);
 
     useEffect(() => {
         const rawUser = sessionStorage.getItem("user");
@@ -29,50 +32,78 @@ const Home = () => {
             if (data.success == true) {
                 setNotices(data.data);
             } else {
-
+                setFetchError(data.error);
             }
         }
         fetchNotices();
     }, [user])
 
     return (
-        <>
-            <div>Home</div>
+        <div>
+            <Header />
+            <main className="home-main">
 
 
-            {
-                loadingNotices ? (
-                    <div className="loader-container">
-                        <div className="loader">...</div>
-                    </div>
-                ) : (
-                    <div className="notices-box">{
-                        notices.length == 0 ? (
-                            <>O notices</>
-                        ) : notices.map((notice)=>(
-                            <div onClick={()=>setNoticeInView(notice)} key={notice.id} className="single-notice">
-                                Title: {notice.title}
+                {
+                    loadingNotices ? (
+                        <div className="loader-container">
+                            <div className="loader">
+                                <div className="loader-dot"></div>
                             </div>
-                        ))
-                    }
-                    </div>
-                )
-            }
-            <div className="note-in-view">
-                {noticeInView?(
-                    <div className="notice">
-                        <h1>{noticeInView.title}</h1>
-                        <p>{noticeInView.content}</p>
-                        <p><b>{new Date(noticeInView.id).toString().substring(0,21) } by {noticeInView.sender}</b></p>
-                    </div>
-                ):(
-                    <div className="no-notice">
-                        there is no notice selected
-                    </div>
-                )}
-            </div>
+                        </div>
+                    ) : (
+                        <div className="notices-box">
 
-        </>
+                            {
+                                fetchError == "" ? (
+                                    <div>
+                                        {
+                                            notices.length == 0 ? (
+                                                <p>O notices</p>
+                                            ) : notices.map((notice) => (
+                                                <div onClick={() => setNoticeInView(notice)} key={notice.id} className="single-notice">
+                                                    Title: {notice.title}
+                                                </div>
+                                            ))
+                                        }
+                                    </div>
+                                ) : (
+                                    <div className="fetch-error-box">
+                                        <p>Could not fetch notices</p>
+                                        <p>{fetchError}</p>
+                                    </div>
+                                )
+                            }
+
+                        </div>
+                    )
+                }
+                <div className="note-in-view">
+                    <hr />
+                    {noticeInView ? (
+                        <div className="notice">
+                            <h1>{noticeInView.title}</h1>
+                            <p>{noticeInView.content}</p>
+                            <p><b>{new Date(noticeInView.id).toString().substring(0, 21)} by {noticeInView.sender}</b></p>
+                        </div>
+                    ) : (
+                        
+                        <div className="no-notice">
+                            {loadingNotices?("your notices are now loading"):("there is no notice selected")}
+                        </div>
+                    )}
+                </div>
+                {
+                    (user.role=="rep" || user.role=="lecturer") && (
+                        <div className="extra-nav">
+                            <Link to="/manage">MANAGE NOTICES</Link>
+                        </div>
+                    )
+                }
+                
+            </main>
+            <Footer/>
+        </div>
     )
 }
 

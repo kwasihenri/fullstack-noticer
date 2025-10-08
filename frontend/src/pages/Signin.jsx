@@ -1,12 +1,21 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import path from 'path'
+
 
 const Signin = () => {
     // const [stdudentData, setStudentData] = useState({});
     const [stdudentData, setStudentData] = useState({password:"123",studentId:"BC/ITS/24/212"});
     const [errMsg, setErrMsg ] = useState("");
     const navigate = useNavigate();
+    useEffect(() => {
+            const rawUser = sessionStorage.getItem("user");
+            const userInSessionStorage = rawUser ? JSON.parse(rawUser) : null;
+            // console.log(userInSessionStorage);
+            if (userInSessionStorage) {
+                sessionStorage.removeItem("user");
+                // fetchNotices();
+            }
+        }, []);
     const verifyStudent = async (e) => {
         e.preventDefault();
         const response = await fetch("http://localhost:5000/api/users/verifyStudent", {

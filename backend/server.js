@@ -20,6 +20,6 @@ app.get(/^\/(?!api).*/, (request, response) => {
     response.sendFile(path.join(FRONTEND_PATH, "index.html"));
 });
 app.listen(PORT, () => {
-    console.log(`${FRONTEND_PATH} Server listening for requests on port ${PORT}`);
+    console.log(`Server listening for requests on port ${PORT}`);
 })
 

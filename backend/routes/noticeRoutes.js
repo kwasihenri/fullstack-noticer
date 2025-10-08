@@ -23,7 +23,7 @@ noticesRouter.get("/forclass/:class", async (request, response) => {
             const notices = fileContent.filter((notice) => notice.class == request.params.class) || [];
             if (notices) {
                 // console.log(request.params.class);
-                setTimeout(()=>response.status(200).json({ success: true, data: notices }), 2000);
+                setTimeout(()=>response.status(200).json({ success: true, data: notices }), 4000);
             } else {
                 response.status(404).json({ success: false, error: "could not get any notices" });
             }
