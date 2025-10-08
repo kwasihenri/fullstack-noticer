@@ -1,26 +1,299 @@
 [
-  {
-    "id": 1759753669350,
-    "sender": "Member344",
-    "content": "The system needs to be renovated again",
-    "class": "Btech L100 B",
-    "course": "BTECH IT",
-    "title": "Complaint"
-  },
-  {
-    "id": 1759746060702,
-    "sender": "Rep",
-    "title": "Class Schedule Update",
-    "content": "We have class at 10am in Lab 3.",
-    "course": "HND Computer Science",
-    "class": "BTECH L100 A"
-  },
-  {
-    "id": 1759746060723,
-    "sender": "Rep",
-    "title": "Class Update for Comm skills",
-    "content": "We have class at 1pm at OBFF4.",
-    "course": "BTECH IT",
-    "class": "Btech L100 B"
-  }
+    {
+        "id": 1760000001001,
+        "sender": "Kobby",
+        "title": "Class Schedule Update",
+        "content": "We have class at 10:00 AM in Lab 3. Please be on time.",
+        "program": "Btech ITS",
+        "class": "Btech L100 B",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001002,
+        "sender": "Mr. Anthony",
+        "title": "Quiz Announcement",
+        "content": "There will be a 20-minute quiz on Database Concepts Units 1-3.",
+        "program": "Btech ITS",
+        "class": "Btech L100 B",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001003,
+        "sender": "Robert Bruce",
+        "title": "Lab Opening Time",
+        "content": "Networking lab opens 8:30 AM tomorrow. Be prompt.",
+        "program": "Btech ITN",
+        "class": "Btech L100 B",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001004,
+        "sender": "Prof. Owusu",
+        "title": "Firewall Basics",
+        "content": "Read chapter 2 before our Network Security lecture.",
+        "program": "Btech ITN",
+        "class": "Btech L100 A",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001005,
+        "sender": "Linda Opoku",
+        "title": "Assignment 1",
+        "content": "Don’t forget to submit via the portal by 11:59 PM.",
+        "program": "Btech ITS",
+        "class": "Btech L100 C",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001006,
+        "sender": "Dr. Mensah",
+        "title": "Data Communication",
+        "content": "Slides for physical layer added to LMS.",
+        "program": "Btech ITS",
+        "class": "Btech L100 A",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001007,
+        "sender": "Emmanuel Darko",
+        "title": "Lab Partners",
+        "content": "Looking for a partner for next week’s ITN lab.",
+        "program": "Btech ITN",
+        "class": "Btech L100 C",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001008,
+        "sender": "Mrs. Adjei",
+        "title": "Data Structures",
+        "content": "Practice problems on stacks and queues uploaded.",
+        "program": "Btech ITS",
+        "class": "Btech L100 A",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001009,
+        "sender": "Kobby",
+        "title": "Notes Shared",
+        "content": "I’ve shared today’s lecture notes in the class group.",
+        "program": "Btech ITS",
+        "class": "Btech L100 B",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001010,
+        "sender": "Mr. Kwame Boateng",
+        "title": "Routing Practice",
+        "content": "Packet Tracer files for static routing will be reviewed.",
+        "program": "Btech ITN",
+        "class": "Btech L100 B",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001011,
+        "sender": "Robert Bruce",
+        "title": "Switch Config Help",
+        "content": "Anyone available to review VLAN configuration at 5 PM?",
+        "program": "Btech ITN",
+        "class": "Btech L100 B",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001012,
+        "sender": "Ms. Akosua Nyarko",
+        "title": "Architecture Reading",
+        "content": "Please read the CPU pipeline section for next class.",
+        "program": "Btech ITS",
+        "class": "Btech L100 A",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001013,
+        "sender": "Linda Opoku",
+        "title": "Study Group",
+        "content": "Study group meets at the library, 3:30 PM today.",
+        "program": "Btech ITS",
+        "class": "Btech L100 C",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001014,
+        "sender": "Mrs. Efua Armah",
+        "title": "C++ Practice",
+        "content": "Implement a linked list before Friday.",
+        "program": "Btech ITS",
+        "class": "Btech L100 C",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001015,
+        "sender": "Emmanuel Darko",
+        "title": "Room Change",
+        "content": "Today’s ITN session moved to OBFF2.",
+        "program": "Btech ITN",
+        "class": "Btech L100 C",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001016,
+        "sender": "Dr. Kojo Asare",
+        "title": "VB.Net Lab",
+        "content": "Prepare to work with Windows Forms.",
+        "program": "Btech ITS",
+        "class": "Btech L100 A",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001017,
+        "sender": "Kobby",
+        "title": "Attendance",
+        "content": "Fill the attendance form posted in the group.",
+        "program": "Btech ITS",
+        "class": "Btech L100 B",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001018,
+        "sender": "Mr. Yaw Amponsah",
+        "title": "Software Architecture Talk",
+        "content": "Guest talk on layered architecture at 1 PM.",
+        "program": "Btech ITS",
+        "class": "Btech L100 B",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001019,
+        "sender": "Robert Bruce",
+        "title": "Printer Queue",
+        "content": "Please print notes before class to avoid delays.",
+        "program": "Btech ITN",
+        "class": "Btech L100 B",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001020,
+        "sender": "Mrs. Grace Owusu-Ansah",
+        "title": "Digital Electronics",
+        "content": "Quiz will focus on arrays and functions.",
+        "program": "Btech ITS",
+        "class": "Btech L100 A",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001022,
+        "sender": "Mr. Anthony",
+        "title": "Makeup Class",
+        "content": "Makeup class on Saturday, 9:00 AM.",
+        "program": "Btech ITS",
+        "class": "Btech L100 A",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001029,
+        "sender": "Ama Boateng",
+        "title": "Group Discussion",
+        "content": "Revision at 5:30 PM in the library.",
+        "program": "Btech ITN",
+        "class": "Btech L100 A",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001030,
+        "sender": "Mrs. Efua Armah",
+        "title": "C++ STL",
+        "content": "Revise vectors and maps before next session.",
+        "program": "Btech ITS",
+        "class": "Btech L100 C",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001031,
+        "sender": "Emmanuel Darko",
+        "title": "IP Addressing",
+        "content": "Practice VLSM for tomorrow’s quiz.",
+        "program": "Btech ITN",
+        "class": "Btech L100 C",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001032,
+        "sender": "Dr. Kojo Asare",
+        "title": "VB.Net Assignment",
+        "content": "Submit the CRUD app by Sunday.",
+        "program": "Btech ITS",
+        "class": "Btech L100 A",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001033,
+        "sender": "Kobby",
+        "title": "Room Update",
+        "content": "Class moved to OBFF4 due to maintenance.",
+        "program": "Btech ITS",
+        "class": "Btech L100 B",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001034,
+        "sender": "Mr. Yaw Amponsah",
+        "title": "Design Patterns",
+        "content": "We will cover Observer and Strategy patterns.",
+        "program": "Btech ITS",
+        "class": "Btech L100 B",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001035,
+        "sender": "Robert Bruce",
+        "title": "Notes Printout",
+        "content": "Will bring printed copies for those who requested.",
+        "program": "Btech ITN",
+        "class": "Btech L100 B",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001036,
+        "sender": "Mrs. Grace Owusu-Ansah",
+        "title": "Lab Safety",
+        "content": "Wear anti-static straps in the electronics lab.",
+        "program": "Btech ITS",
+        "class": "Btech L100 A",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001037,
+        "sender": "Emmanuel Darko",
+        "title": "Practice Files",
+        "content": "Shared Packet Tracer files in the drive.",
+        "program": "Btech ITN",
+        "class": "Btech L100 C",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001038,
+        "sender": "Mr. Anthony",
+        "title": "Project Brief",
+        "content": "Project guidelines uploaded. Read before next class.",
+        "program": "Btech ITS",
+        "class": "Btech L100 A",
+        "senderRole": "lecturer"
+    },
+    {
+        "id": 1760000001039,
+        "sender": "Linda Opoku",
+        "title": "Orientation",
+        "content": "Short orientation for new students after class.",
+        "program": "Btech ITS",
+        "class": "Btech L100 C",
+        "senderRole": "rep"
+    },
+    {
+        "id": 1760000001040,
+        "sender": "Prof. Owusu",
+        "title": "Network Security Quiz",
+        "content": "Quiz on threat models next week.",
+        "program": "Btech ITN",
+        "class": "Btech L100 B",
+        "senderRole": "lecturer"
+    }
 ]

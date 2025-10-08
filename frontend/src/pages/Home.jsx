@@ -26,7 +26,7 @@ const Home = () => {
     useEffect(() => {
         const fetchNotices = async () => {
             console.log(encodeURIComponent(user.class));
-            const response = await fetch(`http://localhost:5000/api/notices/forclass/${encodeURIComponent(user.class)}`);
+            const response = await fetch(`http://localhost:5000/api/notices/forclass/${encodeURIComponent(user.program+"|"+user.class)}`);
             const data = await response.json();
             setLoadingNotices(false);
             if (data.success == true) {

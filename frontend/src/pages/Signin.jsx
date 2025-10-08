@@ -18,6 +18,8 @@ const Signin = () => {
         }, []);
     const verifyStudent = async (e) => {
         e.preventDefault();
+        try{
+            setErrMsg("");
         const response = await fetch("http://localhost:5000/api/users/verifyStudent", {
             method: "POST",
             headers: {
@@ -38,16 +40,47 @@ const Signin = () => {
         }else{
             setErrMsg(data.error);
         }
+        }catch(error){
+            setErrMsg("Something went wrong!")
+        }
     }
 
   return (
-    <div className="view-container" onSubmit={(e)=>verifyStudent(e)}>
-        <form action="">
-            <p style={errMsg!=""?{display: "block"}:{display: "none"}} className="error-msg">{errMsg}</p>
-            <input  type="text" value={stdudentData.studentId || ""} onChange={(e)=>setStudentData({...stdudentData, studentId: e.target.value})} placeholder='studentId' />
-            <input  type="password" value={stdudentData.password || ""} onChange={(e)=>setStudentData({...stdudentData, password: e.target.value})} placeholder='password' />
-            <button type="submit">Sign In</button>
-        </form>
+    <div className="signin-container">
+        <div className="signin-card">
+            <div className="signin-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to access your notices</p>
+            </div>
+            <form className="signin-form" onSubmit={(e)=>verifyStudent(e)}>
+                <div className="error-message" style={errMsg!=""?{display: "block"}:{display: "none"}}>
+                    {errMsg}
+                </div>
+                <div className="form-group">
+                    <label htmlFor="studentId">Student ID</label>
+                    <input
+                        id="studentId"
+                        type="text"
+                        value={stdudentData.studentId || ""}
+                        onChange={(e)=>setStudentData({...stdudentData, studentId: e.target.value})}
+                        placeholder='Enter your student ID'
+                        required
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="password">Password</label>
+                    <input
+                        id="password"
+                        type="password"
+                        value={stdudentData.password || ""}
+                        onChange={(e)=>setStudentData({...stdudentData, password: e.target.value})}
+                        placeholder='Enter your password'
+                        required
+                    />
+                </div>
+                <button type="submit" className="signin-btn">Sign In</button>
+            </form>
+        </div>
     </div>
   )
 }
